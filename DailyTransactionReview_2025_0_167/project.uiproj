@@ -1,0 +1,6 @@
+{
+  "Name": "DailyTransactionReview",
+  "ProjectType": "Process",
+  "Description": "UiPath Foundation - Daily Transaction Review & Risk Classification Bot",
+  "MainFile": "Main.xaml"
+}
