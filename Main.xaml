@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Activity mc:Ignorable="sap sap2010"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ x:Class="Main">
+  <Sequence DisplayName="Main Sequence - Performer entry point">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="runId" />
+      <Variable x:TypeArguments="x:String" Name="outputFolder" />
+      <Variable x:TypeArguments="x:String" Name="outputFile" />
+    </Sequence.Variables>
+    <Assign DisplayName="Create run identifier">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[runId]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Now.ToString("yyyyMMdd_HHmmss")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log performer start" Level="Info" Message="[&quot;S06 Performer started. RunId=&quot; + runId]" />
+    <ui:InvokeWorkflowFile DisplayName="Load Config and initialize output" WorkflowFileName="Workflows\Create_Output_File.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_RunId">[runId]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_OutputFolder">[outputFolder]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_OutputFile">[outputFile]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Initialization complete" Level="Info" Message="[&quot;Initialization complete. Output=&quot; + outputFile]" />
+    <ui:LogMessage DisplayName="REFramework integration reminder" Level="Warn" Message="Import this workflow into the UiPath REFramework template and move initialization into Init, queue retrieval into Get Transaction Data, and processing into Process Transaction. See README." />
+  </Sequence>
+</Activity>
